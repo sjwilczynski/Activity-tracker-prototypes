@@ -1,17 +1,11 @@
-import { Home, BarChart3, ListChecks, Settings, User, LogOut, Sun, Moon, GitCompare } from "lucide-react";
+import { Home, BarChart3, ListChecks, Settings, LogOut, Sun, Moon, GitCompare } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
   SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
 } from "./ui/sidebar";
 import { Button } from "./ui/button";
-import { Separator } from "./ui/separator";
 import { useTheme } from "./theme-provider";
 
 type AppSidebarProps = {
@@ -22,7 +16,7 @@ type AppSidebarProps = {
 
 export function AppSidebar({ currentPage, onPageChange, onLogout }: AppSidebarProps) {
   const { theme, setTheme } = useTheme();
-  
+
   const menuItems = [
     { id: "dashboard" as const, label: "Dashboard", icon: Home },
     { id: "charts" as const, label: "Charts", icon: BarChart3 },
@@ -36,58 +30,71 @@ export function AppSidebar({ currentPage, onPageChange, onLogout }: AppSidebarPr
   };
 
   return (
-    <Sidebar className="border-r">
-      <SidebarHeader className="p-4">
+    <Sidebar className="backdrop-blur-sm">
+      <SidebarHeader className="p-6 pb-0">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <BarChart3 className="size-4" />
+          <div className="flex items-center gap-3">
+            <div
+              className="flex size-10 items-center justify-center rounded-2xl text-white"
+              style={{ background: "linear-gradient(135deg, #5085BE, #4272A8)" }}
+            >
+              <BarChart3 className="size-5" />
             </div>
             <div>
-              <h2 className="font-semibold">Activity Tracker</h2>
-              <p className="text-xs text-muted-foreground">Track your progress</p>
+              <h2 className="text-base font-bold tracking-tight">Activity Tracker</h2>
+              <p className="text-[10px] font-medium tracking-widest uppercase" style={{ color: "#5085BE" }}>
+                Track your progress
+              </p>
             </div>
           </div>
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <Button variant="ghost" size="icon" onClick={toggleTheme} className="size-8">
             {theme === "light" ? <Moon className="size-4" /> : <Sun className="size-4" />}
           </Button>
         </div>
       </SidebarHeader>
-      <Separator />
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {menuItems.map((item) => (
-                <SidebarMenuItem key={item.id}>
-                  <SidebarMenuButton
-                    onClick={() => onPageChange(item.id)}
-                    isActive={currentPage === item.id}
-                  >
-                    <item.icon className="size-4" />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+
+      <SidebarContent className="px-4 pt-8">
+        <nav className="space-y-1.5">
+          {menuItems.map((item) => {
+            const isActive = currentPage === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onPageChange(item.id)}
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                  isActive
+                    ? "text-white shadow-[0_2px_12px_rgba(80,133,190,0.35)]"
+                    : "text-muted-foreground hover:bg-[#EDF3FA] hover:text-foreground dark:hover:bg-accent"
+                }`}
+                style={isActive ? { background: "linear-gradient(135deg, #5085BE, #4272A8)" } : undefined}
+              >
+                <item.icon className="size-4" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </SidebarContent>
-      <Separator />
-      <SidebarFooter className="p-4">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="flex size-8 items-center justify-center rounded-full bg-muted">
-            <User className="size-4" />
+
+      <SidebarFooter className="p-6 pt-4">
+        <div className="border-t border-sidebar-border pt-4">
+          <div className="flex items-center gap-3 mb-3">
+            <div
+              className="flex size-9 items-center justify-center rounded-full text-white text-xs font-bold"
+              style={{ background: "linear-gradient(135deg, #5085BE, #4272A8)" }}
+            >
+              SW
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold truncate">Stanisław Wilczyński</p>
+              <p className="text-[11px] text-muted-foreground">Active user</p>
+            </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">Stanisław Wilczyński</p>
-            <p className="text-xs text-muted-foreground">Active user</p>
-          </div>
+          <Button variant="outline" size="sm" className="w-full justify-start" onClick={onLogout}>
+            <LogOut className="size-4 mr-2" />
+            Sign Out
+          </Button>
         </div>
-        <Button variant="outline" size="sm" className="w-full justify-start" onClick={onLogout}>
-          <LogOut className="size-4 mr-2" />
-          Sign Out
-        </Button>
       </SidebarFooter>
     </Sidebar>
   );

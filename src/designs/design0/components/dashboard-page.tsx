@@ -14,9 +14,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog";
-import { Calendar, Activity as ActivityIcon, TrendingUp, Clock, Plus } from "lucide-react";
+import { Calendar, TrendingUp, Clock, Plus, Activity as ActivityIcon } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "./ui/badge";
+import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles } from "../utils/activity-helpers";
 
 type DashboardPageProps = {
   onAddActivity: (activity: Omit<Activity, "id" | "actions">) => void;
@@ -24,6 +24,13 @@ type DashboardPageProps = {
 };
 
 const activityOptions = ["jogging", "swimming", "yoga", "football", "basketball", "tennis", "cycling"];
+
+const statCardIcons = [
+  { icon: ActivityIcon, bg: "#EDF3FA", color: "#5085BE" },
+  { icon: TrendingUp, bg: "#E8F5E0", color: "#1E7A4E" },
+  { icon: TrendingUp, bg: "#FDF6E0", color: "#D4A03C" },
+  { icon: Clock, bg: "#FDE8E0", color: "#CD6078" },
+];
 
 export function DashboardPage({ onAddActivity, activities }: DashboardPageProps) {
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
@@ -104,6 +111,13 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
     return days[selectedDate.getDay()];
   };
 
+  const statCards = [
+    { title: "Total Activities", value: totalActivities, subtitle: "All time" },
+    { title: "This Week", value: activitiesThisWeek, subtitle: "Last 7 days" },
+    { title: "This Month", value: activitiesThisMonth, subtitle: "Last 30 days" },
+    { title: "Last Activity", value: lastActivity?.name || "None", subtitle: lastActivity?.date || "-", capitalize: true },
+  ];
+
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       <div>
@@ -113,49 +127,26 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
 
       {/* Stats Overview */}
       <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Activities</CardTitle>
-            <ActivityIcon className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalActivities}</div>
-            <p className="text-xs text-muted-foreground">All time</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">This Week</CardTitle>
-            <TrendingUp className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{activitiesThisWeek}</div>
-            <p className="text-xs text-muted-foreground">Last 7 days</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">This Month</CardTitle>
-            <TrendingUp className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{activitiesThisMonth}</div>
-            <p className="text-xs text-muted-foreground">Last 30 days</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Last Activity</CardTitle>
-            <Clock className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold capitalize">{lastActivity?.name || "None"}</div>
-            <p className="text-xs text-muted-foreground">{lastActivity?.date || "-"}</p>
-          </CardContent>
-        </Card>
+        {statCards.map((stat, i) => {
+          const { icon: Icon, bg, color } = statCardIcons[i];
+          return (
+            <Card key={stat.title} className="bloom-hover border-l-[3px]" style={{ borderLeftColor: color }}>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
+                <div
+                  className="flex size-8 items-center justify-center rounded-lg"
+                  style={{ backgroundColor: bg, color }}
+                >
+                  <Icon className="size-4" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className={`text-2xl font-bold ${stat.capitalize ? "capitalize" : ""}`} style={{ color }}>{stat.value}</div>
+                <p className="text-xs text-muted-foreground">{stat.subtitle}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       {/* Quick Log Activity */}
@@ -228,32 +219,44 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
             </p>
           ) : (
             <div className="space-y-2">
-              {activities.slice(0, 5).map((activity) => (
-                <div key={activity.id} className="flex items-center justify-between p-3 rounded-lg border">
-                  <div className="flex items-center gap-3 flex-1">
-                    <div className="flex size-10 items-center justify-center rounded-full bg-primary/10">
-                      <ActivityIcon className="size-5 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <p className="font-medium capitalize">{activity.name}</p>
-                        {activity.intensity && (
-                          <Badge variant="outline" className="text-xs">
-                            {activity.intensity}
-                          </Badge>
+              {activities.slice(0, 5).map((activity) => {
+                const color = getActivityColor(activity.name);
+                return (
+                  <div key={activity.id} className="flex items-center justify-between p-3 rounded-lg border">
+                    <div className="flex items-center gap-3 flex-1">
+                      <div
+                        className="flex size-10 items-center justify-center rounded-full"
+                        style={{ backgroundColor: `${color}18`, color }}
+                      >
+                        {getActivityIcon(activity.name)}
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <p className="font-medium capitalize">{activity.name}</p>
+                          {activity.intensity && (
+                            <span
+                              className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                              style={{
+                                backgroundColor: intensityStyles[activity.intensity].bg,
+                                color: intensityStyles[activity.intensity].text,
+                              }}
+                            >
+                              {intensityLabels[activity.intensity]}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                          <span>{activity.date}</span>
+                          {activity.timeSpent && <span>• {activity.timeSpent} min</span>}
+                        </div>
+                        {activity.description && (
+                          <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{activity.description}</p>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span>{activity.date}</span>
-                        {activity.timeSpent && <span>• {activity.timeSpent} min</span>}
-                      </div>
-                      {activity.description && (
-                        <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{activity.description}</p>
-                      )}
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </CardContent>

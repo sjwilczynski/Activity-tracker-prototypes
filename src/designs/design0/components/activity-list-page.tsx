@@ -7,14 +7,6 @@ import { Label } from "./ui/label";
 import { DateRangePicker } from "./date-range-picker";
 import type { DateRange } from "./date-range-picker";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "./ui/table";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -33,10 +25,10 @@ import {
   AlertDialogTitle,
 } from "./ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { Pencil, Trash2, Search, Download, Upload } from "lucide-react";
+import { Pencil, Trash2, Search, Download, Upload, ListChecks } from "lucide-react";
 import { toast } from "sonner";
-import { Badge } from "./ui/badge";
 import { Textarea } from "./ui/textarea";
+import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles } from "../utils/activity-helpers";
 
 type ActivityListPageProps = {
   activities: Activity[];
@@ -49,13 +41,33 @@ type ActivityListPageProps = {
 
 const activityOptions = ["jogging", "swimming", "yoga", "football", "basketball", "tennis", "cycling"];
 
-export function ActivityListPage({ 
-  activities, 
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function groupByMonth(activities: Activity[]): Record<string, Activity[]> {
+  const groups: Record<string, Activity[]> = {};
+  for (const activity of activities) {
+    const key = activity.date.substring(0, 7); // "2026-01"
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(activity);
+  }
+  return groups;
+}
+
+function formatMonthKey(key: string): string {
+  const [year, month] = key.split("-");
+  return `${MONTH_NAMES[parseInt(month, 10) - 1]} ${year}`;
+}
+
+export function ActivityListPage({
+  activities,
   dateRange,
   onDateRangeChange,
-  onDeleteActivity, 
+  onDeleteActivity,
   onDeleteAllActivities,
-  onUpdateActivity 
+  onUpdateActivity,
 }: ActivityListPageProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingActivity, setEditingActivity] = useState<Activity | null>(null);
@@ -70,14 +82,17 @@ export function ActivityListPage({
     const fromDate = new Date(dateRange.from);
     const toDate = new Date(dateRange.to);
     const inDateRange = activityDate >= fromDate && activityDate <= toDate;
-    
+
     const query = searchQuery.toLowerCase();
-    const matchesSearch = 
+    const matchesSearch =
       activity.name.toLowerCase().includes(query) ||
       activity.date.includes(query);
-    
+
     return inDateRange && matchesSearch;
   });
+
+  const monthGroups = groupByMonth(filteredActivities);
+  const sortedMonthKeys = Object.keys(monthGroups).sort((a, b) => b.localeCompare(a));
 
   const handleEditClick = (activity: Activity) => {
     setEditingActivity(activity);
@@ -171,7 +186,7 @@ export function ActivityListPage({
         </div>
       </div>
 
-      {/* Activities Table */}
+      {/* Activities */}
       <Card>
         <CardHeader>
           <CardTitle>All Activities</CardTitle>
@@ -181,7 +196,10 @@ export function ActivityListPage({
         </CardHeader>
         <CardContent>
           {filteredActivities.length === 0 ? (
-            <div className="text-center py-12">
+            <div className="flex flex-col items-center text-center py-16">
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary mb-4">
+                <ListChecks className="size-7 text-primary" />
+              </div>
               <p className="text-lg font-medium">No activities found</p>
               <p className="text-sm text-muted-foreground mt-1">
                 {searchQuery ? "Try a different search query" : "Start logging activities to see them here"}
@@ -189,124 +207,162 @@ export function ActivityListPage({
             </div>
           ) : (
             <>
-              {/* Desktop Table View */}
-              <div className="hidden md:block rounded-md border">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Activity Name</TableHead>
-                      <TableHead>Details</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filteredActivities.map((activity) => (
-                      <TableRow key={activity.id}>
-                        <TableCell className="font-medium">{activity.date}</TableCell>
-                        <TableCell>
-                          <span className="capitalize">{activity.name}</span>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              {activity.intensity && (
-                                <Badge variant="outline" className="text-xs">
-                                  {activity.intensity}
-                                </Badge>
-                              )}
-                              {activity.timeSpent && (
-                                <span className="text-xs text-muted-foreground">
-                                  {activity.timeSpent} min
-                                </span>
-                              )}
-                            </div>
+              {/* Desktop: Month-grouped rows */}
+              <div className="hidden md:block space-y-1">
+                {sortedMonthKeys.map((monthKey) => (
+                  <div key={monthKey}>
+                    {/* Month header */}
+                    <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EDF3FA] dark:bg-[#253550] mb-1">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#5085BE] dark:text-[#6b9fd4]">
+                        {formatMonthKey(monthKey)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        ({monthGroups[monthKey].length})
+                      </span>
+                    </div>
+
+                    {/* Activity rows */}
+                    {monthGroups[monthKey].map((activity) => {
+                      const color = getActivityColor(activity.name);
+                      return (
+                        <div
+                          key={activity.id}
+                          className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors hover:bg-secondary dark:hover:bg-[#253550]/50 group"
+                        >
+                          {/* Icon */}
+                          <div
+                            className="flex size-9 shrink-0 items-center justify-center rounded-full"
+                            style={{ backgroundColor: `${color}18`, color }}
+                          >
+                            {getActivityIcon(activity.name)}
+                          </div>
+
+                          {/* Name + description */}
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium capitalize text-sm">{activity.name}</p>
                             {activity.description && (
-                              <p className="text-xs text-muted-foreground line-clamp-1">
-                                {activity.description}
-                              </p>
-                            )}
-                            {!activity.intensity && !activity.timeSpent && !activity.description && (
-                              <span className="text-xs text-muted-foreground">—</span>
+                              <p className="text-xs text-muted-foreground line-clamp-1">{activity.description}</p>
                             )}
                           </div>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
+
+                          {/* Date */}
+                          <span className="text-sm text-muted-foreground shrink-0 hidden lg:block">{activity.date}</span>
+
+                          {/* Duration */}
+                          <span className="text-sm text-muted-foreground shrink-0 w-16 text-right hidden lg:block">
+                            {activity.timeSpent ? `${activity.timeSpent} min` : ""}
+                          </span>
+
+                          {/* Intensity badge */}
+                          <div className="w-20 shrink-0 hidden sm:flex justify-center">
+                            {activity.intensity && (
+                              <span
+                                className="text-[10px] font-bold px-2.5 py-1 rounded-full text-center"
+                                style={{
+                                  backgroundColor: intensityStyles[activity.intensity].bg,
+                                  color: intensityStyles[activity.intensity].text,
+                                }}
+                              >
+                                {intensityLabels[activity.intensity]}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Actions */}
+                          <div className="flex gap-1 shrink-0">
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="size-8"
                               onClick={() => handleEditClick(activity)}
                             >
-                              <Pencil className="size-4" />
+                              <Pencil className="size-3.5" />
                               <span className="sr-only">Edit</span>
                             </Button>
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="size-8"
                               onClick={() => setDeletingActivityId(activity.id)}
                             >
-                              <Trash2 className="size-4 text-destructive" />
+                              <Trash2 className="size-3.5 text-destructive" />
                               <span className="sr-only">Delete</span>
                             </Button>
                           </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
 
               {/* Mobile Card View */}
               <div className="md:hidden space-y-3">
-                {filteredActivities.map((activity) => (
-                  <div key={activity.id} className="rounded-lg border p-4 space-y-3">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <p className="font-semibold capitalize">{activity.name}</p>
-                        <p className="text-sm text-muted-foreground">{activity.date}</p>
+                {filteredActivities.map((activity) => {
+                  const color = getActivityColor(activity.name);
+                  return (
+                    <div key={activity.id} className="rounded-lg border p-4 space-y-3">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center gap-3 flex-1">
+                          <div
+                            className="flex size-9 shrink-0 items-center justify-center rounded-full"
+                            style={{ backgroundColor: `${color}18`, color }}
+                          >
+                            {getActivityIcon(activity.name)}
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold capitalize">{activity.name}</p>
+                            <p className="text-sm text-muted-foreground">{activity.date}</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => handleEditClick(activity)}
+                          >
+                            <Pencil className="size-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setDeletingActivityId(activity.id)}
+                          >
+                            <Trash2 className="size-4 text-destructive" />
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => handleEditClick(activity)}
-                        >
-                          <Pencil className="size-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setDeletingActivityId(activity.id)}
-                        >
-                          <Trash2 className="size-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </div>
-                    
-                    {(activity.intensity || activity.timeSpent || activity.description) && (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {activity.intensity && (
-                            <Badge variant="outline" className="text-xs">
-                              {activity.intensity}
-                            </Badge>
-                          )}
-                          {activity.timeSpent && (
-                            <span className="text-xs text-muted-foreground">
-                              {activity.timeSpent} min
-                            </span>
+
+                      {(activity.intensity || activity.timeSpent || activity.description) && (
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            {activity.intensity && (
+                              <span
+                                className="text-[10px] font-bold px-2.5 py-1 rounded-full"
+                                style={{
+                                  backgroundColor: intensityStyles[activity.intensity].bg,
+                                  color: intensityStyles[activity.intensity].text,
+                                }}
+                              >
+                                {intensityLabels[activity.intensity]}
+                              </span>
+                            )}
+                            {activity.timeSpent && (
+                              <span className="text-xs text-muted-foreground">
+                                {activity.timeSpent} min
+                              </span>
+                            )}
+                          </div>
+                          {activity.description && (
+                            <p className="text-sm text-muted-foreground">
+                              {activity.description}
+                            </p>
                           )}
                         </div>
-                        {activity.description && (
-                          <p className="text-sm text-muted-foreground">
-                            {activity.description}
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </>
           )}

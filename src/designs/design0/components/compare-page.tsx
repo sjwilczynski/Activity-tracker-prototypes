@@ -5,7 +5,7 @@ import { Button } from "./ui/button";
 import { Label } from "./ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Badge } from "./ui/badge";
-import { X } from "lucide-react";
+import { X, GitCompare } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -29,7 +29,7 @@ type ComparisonPeriod = {
   color: string;
 };
 
-const COLORS = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4"];
+const COLORS = ["#D4764E", "#5085BE", "#1E7A4E", "#D4A03C", "#CD6078", "#5BA37C", "#8b5cf6"];
 
 const MONTHS = [
   "January",
@@ -292,8 +292,8 @@ export function ComparePage({ activities }: ComparePageProps) {
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      backgroundColor: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
                     }}
                   />
@@ -349,9 +349,12 @@ export function ComparePage({ activities }: ComparePageProps) {
 
       {selectedPeriods.length === 0 && (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12">
+          <CardContent className="flex flex-col items-center justify-center py-16">
+            <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary mb-4">
+              <GitCompare className="size-7 text-primary" />
+            </div>
             <p className="text-lg font-medium">No periods selected</p>
-            <p className="text-sm text-muted-foreground">Add periods above to start comparing</p>
+            <p className="text-sm text-muted-foreground mt-1">Add periods above to start comparing your activity patterns</p>
           </CardContent>
         </Card>
       )}

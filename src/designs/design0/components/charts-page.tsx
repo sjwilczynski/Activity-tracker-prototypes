@@ -6,6 +6,8 @@ import type { DateRange } from "./date-range-picker";
 import { Button } from "./ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Label } from "./ui/label";
+import { BarChart3 } from "lucide-react";
+import { getActivityColor } from "../utils/activity-helpers";
 import {
   BarChart,
   Bar,
@@ -29,19 +31,19 @@ type ChartsPageProps = {
 };
 
 const COLORS = [
-  "#3b82f6", // blue
-  "#ef4444", // red
-  "#10b981", // green
-  "#f59e0b", // amber
+  "#D4764E", // terracotta
+  "#5085BE", // blue
+  "#1E7A4E", // green
+  "#D4A03C", // gold
+  "#CD6078", // rose
+  "#5BA37C", // sage
   "#8b5cf6", // violet
-  "#ec4899", // pink
   "#06b6d4", // cyan
-  "#f97316", // orange
 ];
 
 const CATEGORY_COLORS = {
-  active: "#10b981", // green
-  inactive: "#94a3b8", // gray
+  active: "#1E7A4E",
+  inactive: "#94a3b8",
 };
 
 export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsPageProps) {
@@ -101,9 +103,12 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
 
       {filteredActivities.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12">
+          <CardContent className="flex flex-col items-center justify-center py-16">
+            <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary mb-4">
+              <BarChart3 className="size-7 text-primary" />
+            </div>
             <p className="text-lg font-medium">No activities found</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground mt-1">
               Try selecting a different date range or log some activities first
             </p>
           </CardContent>
@@ -134,12 +139,16 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      backgroundColor: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
                     }}
                   />
-                  <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                    {activityFrequencyData.map((entry, index) => (
+                      <Cell key={`bar-${index}`} fill={getActivityColor(entry.name.toLowerCase())} />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -186,8 +195,8 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "hsl(var(--background))",
-                      border: "1px solid hsl(var(--border))",
+                      backgroundColor: "var(--background)",
+                      border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
                     }}
                   />
@@ -198,32 +207,32 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
 
           {/* Summary Stats */}
           <div className="grid gap-4 md:grid-cols-3">
-            <Card>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "#5085BE" }}>
               <CardHeader>
                 <CardTitle>Total Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold">{filteredActivities.length}</div>
+                <div className="text-3xl font-bold" style={{ color: "#5085BE" }}>{filteredActivities.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">In selected date range</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "#1E7A4E" }}>
               <CardHeader>
                 <CardTitle>Unique Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold">{activityFrequencyData.length}</div>
+                <div className="text-3xl font-bold" style={{ color: "#1E7A4E" }}>{activityFrequencyData.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">Different activity types</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "#D4764E" }}>
               <CardHeader>
                 <CardTitle>Most Popular</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold capitalize">
+                <div className="text-3xl font-bold capitalize" style={{ color: "#D4764E" }}>
                   {activityFrequencyData[0]?.name || "None"}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">

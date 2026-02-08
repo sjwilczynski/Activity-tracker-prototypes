@@ -19,7 +19,7 @@ export function MobileHeader({ currentPage, onPageChange, onLogout }: MobileHead
   };
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background px-4 lg:hidden">
+    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:hidden">
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon">
