@@ -141,7 +141,7 @@ export function SettingsPage({
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold">Settings</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold heading-gradient">Settings</h1>
         <p className="text-muted-foreground mt-1">Manage your categories and activity types</p>
       </div>
 

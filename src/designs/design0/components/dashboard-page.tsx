@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { Activity } from "../Design0";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
@@ -120,34 +121,52 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
 
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold">Welcome, Stanisław Wilczyński</h1>
+      <motion.div
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+      >
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary tabular-nums">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}</p>
+        <h1 className="text-2xl sm:text-3xl font-bold heading-gradient">Welcome, Stanisław Wilczyński</h1>
         <p className="text-muted-foreground mt-1">Track your activities and stay healthy</p>
-      </div>
+      </motion.div>
 
       {/* Stats Overview */}
-      <div className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4">
+      <motion.div
+        className="grid gap-3 sm:gap-4 grid-cols-2 lg:grid-cols-4"
+        initial="hidden"
+        animate="visible"
+        variants={{ visible: { transition: { staggerChildren: 0.055 } } }}
+      >
         {statCards.map((stat, i) => {
           const { icon: Icon, bg, color } = statCardIcons[i];
           return (
-            <Card key={stat.title} className="bloom-hover border-l-[3px]" style={{ borderLeftColor: color }}>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-                <div
-                  className="flex size-8 items-center justify-center rounded-lg"
-                  style={{ backgroundColor: bg, color }}
-                >
-                  <Icon className="size-4" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className={`text-2xl font-bold ${stat.capitalize ? "capitalize" : ""}`} style={{ color }}>{stat.value}</div>
-                <p className="text-xs text-muted-foreground">{stat.subtitle}</p>
-              </CardContent>
-            </Card>
+            <motion.div
+              key={stat.title}
+              variants={{
+                hidden: { opacity: 0, y: 14 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
+              }}
+            >
+              <Card className="bloom-hover border-l-[3px]" style={{ borderLeftColor: color }}>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                  <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
+                  <div
+                    className="flex size-8 items-center justify-center rounded-lg"
+                    style={{ backgroundColor: bg, color }}
+                  >
+                    <Icon className="size-4" />
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className={`text-2xl font-bold tabular-nums ${stat.capitalize ? "capitalize" : ""}`} style={{ color }}>{stat.value}</div>
+                  <p className="text-xs text-muted-foreground">{stat.subtitle}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Quick Log Activity */}
       <Card>
@@ -198,7 +217,7 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
 
             <div className="space-y-2 sm:col-span-2 md:col-span-1">
               <Label className="invisible">Action</Label>
-              <Button onClick={handleLogActivity} className="w-full">
+              <Button variant="gradient" onClick={handleLogActivity} className="w-full">
                 Log Activity
               </Button>
             </div>
@@ -339,7 +358,7 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
             <Button variant="outline" onClick={() => setShowDetailedDialog(false)}>
               Cancel
             </Button>
-            <Button onClick={handleLogDetailedActivity}>Log Activity</Button>
+            <Button variant="gradient" onClick={handleLogDetailedActivity}>Log Activity</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

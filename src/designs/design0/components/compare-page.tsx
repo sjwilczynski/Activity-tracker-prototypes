@@ -171,7 +171,7 @@ export function ComparePage({ activities }: ComparePageProps) {
   return (
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold">Compare Periods</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold heading-gradient">Compare Periods</h1>
         <p className="text-muted-foreground mt-1">Compare activity patterns across different time periods</p>
       </div>
 
@@ -295,6 +295,7 @@ export function ComparePage({ activities }: ComparePageProps) {
                       backgroundColor: "var(--background)",
                       border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
+                      borderLeft: "3px solid var(--primary)",
                     }}
                   />
                   <Legend />
@@ -329,11 +330,11 @@ export function ComparePage({ activities }: ComparePageProps) {
                   <CardContent className="space-y-3">
                     <div>
                       <p className="text-sm text-muted-foreground">Total Activities</p>
-                      <p className="text-2xl font-bold">{metrics.totalCount}</p>
+                      <p className="text-2xl font-bold tabular-nums">{metrics.totalCount}</p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Active Percentage</p>
-                      <p className="text-2xl font-bold">{metrics.activePercentage}%</p>
+                      <p className="text-2xl font-bold tabular-nums">{metrics.activePercentage}%</p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Most Popular</p>

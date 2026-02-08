@@ -94,7 +94,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold">Activity Analytics</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold heading-gradient">Activity Analytics</h1>
           <p className="text-muted-foreground mt-1">Visualize your activity patterns</p>
         </div>
 
@@ -142,6 +142,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                       backgroundColor: "var(--background)",
                       border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
+                      borderLeft: "3px solid var(--primary)",
                     }}
                   />
                   <Bar dataKey="count" radius={[4, 4, 0, 0]}>
@@ -198,6 +199,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                       backgroundColor: "var(--background)",
                       border: "1px solid var(--border)",
                       borderRadius: "var(--radius)",
+                      borderLeft: "3px solid var(--primary)",
                     }}
                   />
                 </PieChart>
@@ -212,7 +214,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                 <CardTitle>Total Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold" style={{ color: "#5085BE" }}>{filteredActivities.length}</div>
+                <div className="text-3xl font-bold tabular-nums" style={{ color: "#5085BE" }}>{filteredActivities.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">In selected date range</p>
               </CardContent>
             </Card>
@@ -222,7 +224,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                 <CardTitle>Unique Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold" style={{ color: "#1E7A4E" }}>{activityFrequencyData.length}</div>
+                <div className="text-3xl font-bold tabular-nums" style={{ color: "#1E7A4E" }}>{activityFrequencyData.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">Different activity types</p>
               </CardContent>
             </Card>

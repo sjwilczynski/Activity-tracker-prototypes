@@ -153,7 +153,7 @@ export function ActivityListPage({
     <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold">Activity History</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold heading-gradient">Activity History</h1>
           <p className="text-muted-foreground mt-1">View and manage all your logged activities</p>
         </div>
         <DateRangePicker value={dateRange} onChange={onDateRangeChange} />
@@ -213,7 +213,7 @@ export function ActivityListPage({
                   <div key={monthKey}>
                     {/* Month header */}
                     <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EDF3FA] dark:bg-[#253550] mb-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#5085BE] dark:text-[#6b9fd4]">
+                      <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#5085BE] dark:text-[#6b9fd4]">
                         {formatMonthKey(monthKey)}
                       </span>
                       <span className="text-xs text-muted-foreground">
