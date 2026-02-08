@@ -4,9 +4,9 @@
   --font-size: 16px;
   --background: #FAF5EE;
   --foreground: oklch(0.145 0 0);
-  --card: #ffffff;
+  --card: #FEFDFB;
   --card-foreground: oklch(0.145 0 0);
-  --popover: #ffffff;
+  --popover: #FEFDFB;
   --popover-foreground: oklch(0.145 0 0);
   --primary: #5085BE;
   --primary-foreground: #ffffff;
@@ -31,14 +31,16 @@
   --chart-4: #D4A03C;
   --chart-5: #CD6078;
   --radius: 0.75rem;
-  --sidebar: rgba(255, 255, 255, 0.6);
+  --background-gradient: linear-gradient(150deg, #F1F3F6 0%, #F4F1EB 28%, #FAF5EE 48%, #EFF5F0 68%, #F5EFEA 100%);
+  --sidebar: #F8FAFC;
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: #5085BE;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #EDF3FA;
   --sidebar-accent-foreground: #1e293b;
-  --sidebar-border: rgba(80, 133, 190, 0.15);
+  --sidebar-border: #E2EBF3;
   --sidebar-ring: #5085BE;
+  --heading-gradient: linear-gradient(135deg, #1e293b 40%, #5085BE);
 }
 
 .dark {
@@ -68,14 +70,16 @@
   --chart-3: #4dab6e;
   --chart-4: #e8bf5a;
   --chart-5: #e0839a;
-  --sidebar: rgba(30, 41, 66, 0.8);
+  --background-gradient: linear-gradient(150deg, #1a1a2e 0%, #1e2240 28%, #1a1a2e 48%, #192030 68%, #1e1e38 100%);
+  --sidebar: #1e2942;
   --sidebar-foreground: #e2e8f0;
   --sidebar-primary: #6b9fd4;
   --sidebar-primary-foreground: #0f172a;
   --sidebar-accent: #253550;
   --sidebar-accent-foreground: #e2e8f0;
-  --sidebar-border: rgba(107, 159, 212, 0.15);
+  --sidebar-border: #2d3f5e;
   --sidebar-ring: #6b9fd4;
+  --heading-gradient: linear-gradient(135deg, #e2e8f0 40%, #6b9fd4);
 }
 
 @theme inline {
@@ -126,7 +130,8 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Sora', serif;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-optical-sizing: auto;
   }
 
   /**
@@ -189,19 +194,11 @@
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(80, 133, 190, 0.12);
   }
-}
-
-@keyframes petal-float-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-  50% { transform: translate(30px, -40px) scale(1.1); opacity: 0.5; }
-}
-
-@keyframes petal-float-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
-  50% { transform: translate(-20px, 30px) scale(1.05); opacity: 0.4; }
-}
-
-@keyframes petal-float-3 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
-  50% { transform: translate(15px, 20px) scale(1.08); opacity: 0.35; }
+  .heading-gradient {
+    width: fit-content;
+    background: var(--heading-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 }
