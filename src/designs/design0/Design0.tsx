@@ -148,38 +148,13 @@ export default function Design0() {
   return (
     <ThemeProvider defaultTheme="system" storageKey="activity-tracker-theme">
       <SidebarProvider>
-        <div className="flex h-screen w-full relative">
-          {/* Floating petal decorations */}
-          <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-            <div
-              className="absolute top-[10%] left-[5%] w-64 h-64 rounded-full blur-3xl"
-              style={{
-                background: "radial-gradient(circle, rgba(80,133,190,0.12) 0%, transparent 70%)",
-                animation: "petal-float-1 12s ease-in-out infinite",
-              }}
-            />
-            <div
-              className="absolute top-[60%] right-[10%] w-48 h-48 rounded-full blur-3xl"
-              style={{
-                background: "radial-gradient(circle, rgba(212,118,78,0.1) 0%, transparent 70%)",
-                animation: "petal-float-2 15s ease-in-out infinite",
-              }}
-            />
-            <div
-              className="absolute bottom-[20%] left-[40%] w-56 h-56 rounded-full blur-3xl"
-              style={{
-                background: "radial-gradient(circle, rgba(30,122,78,0.08) 0%, transparent 70%)",
-                animation: "petal-float-3 18s ease-in-out infinite",
-              }}
-            />
-          </div>
-
+        <div className="flex h-screen w-full relative" style={{ background: 'var(--background-gradient)' }}>
           {/* Desktop Sidebar - hidden on mobile */}
-          <div className="hidden lg:block relative z-10">
+          <div className="hidden lg:block relative">
             <AppSidebar currentPage={currentPage} onPageChange={setCurrentPage} onLogout={handleLogout} />
           </div>
-          
-          <div className="flex flex-1 flex-col overflow-hidden relative z-10">
+
+          <div className="flex flex-1 flex-col overflow-hidden relative">
             {/* Mobile Header - shown only on mobile */}
             <MobileHeader currentPage={currentPage} onPageChange={setCurrentPage} onLogout={handleLogout} />
             

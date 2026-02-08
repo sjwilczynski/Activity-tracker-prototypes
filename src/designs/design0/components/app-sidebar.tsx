@@ -30,7 +30,7 @@ export function AppSidebar({ currentPage, onPageChange, onLogout }: AppSidebarPr
   };
 
   return (
-    <Sidebar className="backdrop-blur-sm">
+    <Sidebar>
       <SidebarHeader className="p-6 pb-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -42,7 +42,7 @@ export function AppSidebar({ currentPage, onPageChange, onLogout }: AppSidebarPr
             </div>
             <div>
               <h2 className="text-base font-bold tracking-tight">Activity Tracker</h2>
-              <p className="text-[10px] font-medium tracking-widest uppercase" style={{ color: "#5085BE" }}>
+              <p className="text-[10px] font-medium tracking-[0.18em] uppercase" style={{ color: "#5085BE" }}>
                 Track your progress
               </p>
             </div>
