@@ -145,7 +145,7 @@ export function SettingsPage({
         <p className="text-muted-foreground mt-1">Manage your categories and activity types</p>
       </div>
 
-      <Tabs defaultValue="categories" className="space-y-4">
+      <Tabs defaultValue="categories" className="space-y-4 max-w-4xl">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="categories">Categories</TabsTrigger>
           <TabsTrigger value="activities">Activity Names</TabsTrigger>

@@ -176,7 +176,7 @@ export function ComparePage({ activities }: ComparePageProps) {
       </div>
 
       {/* Selection Controls */}
-      <Card>
+      <Card className="max-w-4xl">
         <CardHeader>
           <CardTitle>Select Periods to Compare</CardTitle>
           <CardDescription>Choose up to {COLORS.length} periods to analyze</CardDescription>
@@ -349,7 +349,7 @@ export function ComparePage({ activities }: ComparePageProps) {
       )}
 
       {selectedPeriods.length === 0 && (
-        <Card>
+        <Card className="max-w-4xl">
           <CardContent className="flex flex-col items-center justify-center py-16">
             <div className="flex size-14 items-center justify-center rounded-2xl bg-secondary mb-4">
               <GitCompare className="size-7 text-primary" />

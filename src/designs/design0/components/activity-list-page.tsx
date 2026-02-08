@@ -28,7 +28,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Pencil, Trash2, Search, Download, Upload, ListChecks } from "lucide-react";
 import { toast } from "sonner";
 import { Textarea } from "./ui/textarea";
-import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles } from "../utils/activity-helpers";
+import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles, formatDate } from "../utils/activity-helpers";
 
 type ActivityListPageProps = {
   activities: Activity[];
@@ -246,7 +246,7 @@ export function ActivityListPage({
                           </div>
 
                           {/* Date */}
-                          <span className="text-sm text-muted-foreground shrink-0 hidden lg:block">{activity.date}</span>
+                          <span className="text-sm text-muted-foreground shrink-0 hidden lg:block">{formatDate(activity.date)}</span>
 
                           {/* Duration */}
                           <span className="text-sm text-muted-foreground shrink-0 w-16 text-right hidden lg:block">
@@ -269,7 +269,7 @@ export function ActivityListPage({
                           </div>
 
                           {/* Actions */}
-                          <div className="flex gap-1 shrink-0">
+                          <div className="flex gap-1 shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150">
                             <Button
                               variant="ghost"
                               size="icon"
@@ -312,7 +312,7 @@ export function ActivityListPage({
                           </div>
                           <div className="flex-1">
                             <p className="font-semibold capitalize">{activity.name}</p>
-                            <p className="text-sm text-muted-foreground">{activity.date}</p>
+                            <p className="text-sm text-muted-foreground">{formatDate(activity.date)}</p>
                           </div>
                         </div>
                         <div className="flex gap-1">

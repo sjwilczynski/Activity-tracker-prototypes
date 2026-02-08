@@ -195,7 +195,7 @@
     box-shadow: 0 8px 25px rgba(80, 133, 190, 0.12);
   }
   .dark .bloom-hover:hover {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(107, 159, 212, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
   }
   .heading-gradient {
     width: fit-content;

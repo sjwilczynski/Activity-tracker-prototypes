@@ -17,7 +17,7 @@ import {
 } from "./ui/dialog";
 import { Calendar, TrendingUp, Clock, Plus, Activity as ActivityIcon } from "lucide-react";
 import { toast } from "sonner";
-import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles } from "../utils/activity-helpers";
+import { getActivityIcon, getActivityColor, intensityLabels, intensityStyles, formatDate } from "../utils/activity-helpers";
 
 type DashboardPageProps = {
   onAddActivity: (activity: Omit<Activity, "id" | "actions">) => void;
@@ -27,10 +27,10 @@ type DashboardPageProps = {
 const activityOptions = ["jogging", "swimming", "yoga", "football", "basketball", "tennis", "cycling"];
 
 const statCardIcons = [
-  { icon: ActivityIcon, bg: "#EDF3FA", color: "#5085BE" },
-  { icon: TrendingUp, bg: "#E8F5E0", color: "#1E7A4E" },
-  { icon: TrendingUp, bg: "#FDF6E0", color: "#D4A03C" },
-  { icon: Clock, bg: "#FDE8E0", color: "#CD6078" },
+  { icon: ActivityIcon, colorVar: "--chart-2" },
+  { icon: TrendingUp, colorVar: "--chart-3" },
+  { icon: TrendingUp, colorVar: "--chart-4" },
+  { icon: Clock, colorVar: "--chart-5" },
 ];
 
 export function DashboardPage({ onAddActivity, activities }: DashboardPageProps) {
@@ -116,7 +116,7 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
     { title: "Total Activities", value: totalActivities, subtitle: "All time" },
     { title: "This Week", value: activitiesThisWeek, subtitle: "Last 7 days" },
     { title: "This Month", value: activitiesThisMonth, subtitle: "Last 30 days" },
-    { title: "Last Activity", value: lastActivity?.name || "None", subtitle: lastActivity?.date || "-", capitalize: true },
+    { title: "Last Activity", value: lastActivity?.name || "None", subtitle: lastActivity ? formatDate(lastActivity.date) : "-", capitalize: true },
   ];
 
   return (
@@ -139,7 +139,8 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
         variants={{ visible: { transition: { staggerChildren: 0.055 } } }}
       >
         {statCards.map((stat, i) => {
-          const { icon: Icon, bg, color } = statCardIcons[i];
+          const { icon: Icon, colorVar } = statCardIcons[i];
+          const cssColor = `var(${colorVar})`;
           return (
             <motion.div
               key={stat.title}
@@ -148,18 +149,18 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
                 visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
               }}
             >
-              <Card className="bloom-hover border-l-[3px]" style={{ borderLeftColor: color }}>
+              <Card className="bloom-hover border-l-[3px]" style={{ borderLeftColor: cssColor }}>
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
                   <div
                     className="flex size-8 items-center justify-center rounded-lg"
-                    style={{ backgroundColor: bg, color }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${cssColor} 12%, transparent)`, color: cssColor }}
                   >
                     <Icon className="size-4" />
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className={`text-2xl font-bold tabular-nums ${stat.capitalize ? "capitalize" : ""}`} style={{ color }}>{stat.value}</div>
+                  <div className={`text-2xl font-bold tabular-nums ${stat.capitalize ? "capitalize" : ""}`} style={{ color: cssColor }}>{stat.value}</div>
                   <p className="text-xs text-muted-foreground">{stat.subtitle}</p>
                 </CardContent>
               </Card>
@@ -183,41 +184,42 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
           </div>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            <div className="space-y-2">
-              <Label htmlFor="date">Date</Label>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                <Input
-                  id="date"
-                  type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="pl-9"
-                />
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="date">Date</Label>
+                <div className="relative">
+                  <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+                  <Input
+                    id="date"
+                    type="date"
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="pl-9"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground">{getDayOfWeek()}</p>
               </div>
-              <p className="text-xs text-muted-foreground">{getDayOfWeek()}</p>
+
+              <div className="space-y-2">
+                <Label htmlFor="activity">Activity Name</Label>
+                <Select value={activityName} onValueChange={setActivityName}>
+                  <SelectTrigger id="activity">
+                    <SelectValue placeholder="Select activity" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {activityOptions.map((option) => (
+                      <SelectItem key={option} value={option}>
+                        <span className="capitalize">{option}</span>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="activity">Activity Name</Label>
-              <Select value={activityName} onValueChange={setActivityName}>
-                <SelectTrigger id="activity">
-                  <SelectValue placeholder="Select activity" />
-                </SelectTrigger>
-                <SelectContent>
-                  {activityOptions.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      <span className="capitalize">{option}</span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2 sm:col-span-2 md:col-span-1">
-              <Label className="invisible">Action</Label>
-              <Button variant="gradient" onClick={handleLogActivity} className="w-full">
+            <div className="flex justify-end">
+              <Button variant="gradient" onClick={handleLogActivity} className="w-full sm:w-auto px-8">
                 Log Activity
               </Button>
             </div>
@@ -265,7 +267,7 @@ export function DashboardPage({ onAddActivity, activities }: DashboardPageProps)
                           )}
                         </div>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <span>{activity.date}</span>
+                          <span>{formatDate(activity.date)}</span>
                           {activity.timeSpent && <span>• {activity.timeSpent} min</span>}
                         </div>
                         {activity.description && (

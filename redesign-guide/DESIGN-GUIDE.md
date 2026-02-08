@@ -38,17 +38,25 @@
 - **Secondary / Muted**: `#253550`
 - **Borders**: `#2d3f5e`
 
-### Chart Colors (5-color system)
-Light: terracotta `#D4764E`, steel blue `#5085BE`, forest `#1E7A4E`, amber `#D4A03C`, rose `#CD6078`
-Dark: brighter/softer variants of the same hues
+### Activity Colors
+Each activity type has a dedicated color used for icons, chart bars, and pie slices:
+- jogging: terracotta `#D4764E`, swimming: steel blue `#5085BE`, cycling: forest `#1E7A4E`
+- football: rose `#CD6078`, yoga: amber `#D4A03C`, hiking: sage `#5BA37C`
+- basketball: violet `#8b5cf6`, tennis: cyan `#06b6d4`, **sick: dusty mauve `#8b7ea3`**
+- Sick uses a `Thermometer` icon from Lucide; all other unmapped activities fall back to `#94a3b8`
+
+### Chart Colors (5-color CSS variable system)
+Light: `--chart-1` terracotta `#D4764E`, `--chart-2` steel blue `#5085BE`, `--chart-3` forest `#1E7A4E`, `--chart-4` amber `#D4A03C`, `--chart-5` rose `#CD6078`
+Dark: brighter/softer variants — `#e8956b`, `#6b9fd4`, `#4dab6e`, `#e8bf5a`, `#e0839a`
+These CSS variables are used for stat card accents and chart summary cards so colors auto-adapt to the active theme
 
 ## Stat Cards (Dashboard)
 
-- Each card has a **colored left border** (3px) using its associated chart color — blue for totals, green for weekly, amber for monthly, rose for last activity
-- Icon containers use the same chart color as both background tint and icon color
-- Stat values are rendered in the chart color, not the foreground color
+- Each card has a **colored left border** (3px) using CSS variable chart colors — `--chart-2` (blue) for totals, `--chart-3` (green) for weekly, `--chart-4` (amber) for monthly, `--chart-5` (rose) for last activity
+- Icon containers use `color-mix(in srgb, var(--chart-N) 12%, transparent)` for the background tint, with the chart color for the icon — this auto-adapts to both light and dark themes
+- Stat values are rendered in the chart CSS variable color, not the foreground color
 - Cards use the **bloom-hover** effect: `translateY(-2px)` lift with a soft blue-tinted shadow on hover
-- In dark mode, the hover shadow shifts to darker tones to avoid light bleeding
+- In dark mode, the hover shadow uses a dual-layer approach: a faint blue tint (`rgba(107,159,212,0.08)`) plus a darker base shadow, preserving the lift effect against dark backgrounds
 
 ## Card System
 
@@ -83,16 +91,37 @@ Dark: brighter/softer variants of the same hues
 ## Activity List
 
 - Rows are grouped by month with a **tinted header bar** — icy blue background with uppercase bold tracking and the primary color
-- Row hover uses a secondary-tinted background; the inline action buttons are designed to visually "pop out" from this with their own distinct hover color
+- Row hover uses a secondary-tinted background
+- **Inline action buttons (edit/delete) are hidden by default** (`opacity-0`) and revealed on row hover or focus-within (`group-hover:opacity-100`, `group-focus-within:opacity-100`) — this reduces visual noise while keeping buttons keyboard-accessible
 - Intensity badges use a pill shape with activity-specific background/text color pairs
 - Activity icons sit in colored circles with a very low-opacity tint (`color + 18` hex suffix = ~9% opacity)
+
+## Date Formatting
+
+- All displayed dates use a human-readable format: `"Jan 25, 2026"` (via `toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })`)
+- This applies to: dashboard Recent Activities, dashboard stat card subtitles, activity list rows (desktop + mobile)
+- Date **inputs** use the native `<input type="date">` which renders in the browser's locale format — these are intentionally left as-is
+- A shared `formatDate()` helper in `utils/activity-helpers.tsx` ensures consistency
 
 ## Sidebar
 
 - Fixed left panel with its own background and border colors
-- Active nav item: filled primary background with white text, `rounded-lg`
+- Active nav item: filled primary gradient background with white text, `rounded-xl`, blue-tinted shadow
 - User section at bottom with initials avatar, name, and sign-out button
-- Logo area at top with app icon + title + subtitle
+- Logo area at top with app icon + title + subtitle; the subtitle "Track your progress" uses the `text-primary` class (not a hardcoded hex) so it adapts to theme changes
+
+## Tabs (Settings Page)
+
+- Tab list uses `bg-muted` container with `rounded-xl` and 3px padding
+- **Active tab** has: `bg-card` background, `shadow-sm` elevation, `font-semibold` weight, and a **2px bottom border in the primary color** (`border-b-primary`) — this combination creates a strong visual signal
+- Inactive tabs use `text-muted-foreground` for a clear contrast with the active state
+- In dark mode, the active tab uses `bg-input/30` with the same primary bottom border
+
+## Charts
+
+- Bar chart uses `radius={[6, 6, 0, 0]}` for rounded top corners, matching the app's overall rounded design language
+- Summary stat cards on the Charts page use CSS variable colors (`var(--chart-1)`, `var(--chart-2)`, `var(--chart-3)`) for border accents and value text — these auto-adapt to light/dark theme
+- Pie chart outer ring assigns colors from the `COLORS` array which maps to activity colors
 
 ## Date Inputs
 
@@ -121,6 +150,18 @@ Dark: brighter/softer variants of the same hues
 - Dashboard heading fades in with a slight upward slide (`y: -8` to `0`)
 - Stat cards stagger in with downward slide (`y: 14` to `0`) with `0.055s` delay between each
 - Easing: `[0.25, 0.46, 0.45, 0.94]` — a custom ease-out curve
+
+## Content Width Constraints
+
+- **Compare page**: The selection controls card and the empty-state card are constrained to `max-w-4xl` — this prevents them from stretching uncomfortably wide on large screens
+- The chart and metrics cards below are **not** constrained — data visualizations benefit from full available width
+- **Settings page**: The entire `Tabs` container is constrained to `max-w-4xl`, keeping the tables and forms at a comfortable reading width
+
+## Dashboard Log Activity Form
+
+- Two-row layout: the date input and activity select sit side-by-side in a `grid sm:grid-cols-2`, with the submit button on a second row right-aligned
+- The "Add with Details" outline button sits in the card header alongside the title
+- Submit button uses `w-full sm:w-auto px-8` — full width on mobile, auto-sized with generous padding on desktop
 
 ## Empty States
 

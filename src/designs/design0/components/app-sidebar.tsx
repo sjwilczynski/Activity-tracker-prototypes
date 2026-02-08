@@ -42,7 +42,7 @@ export function AppSidebar({ currentPage, onPageChange, onLogout }: AppSidebarPr
             </div>
             <div>
               <h2 className="text-base font-bold tracking-tight">Activity Tracker</h2>
-              <p className="text-[10px] font-medium tracking-[0.18em] uppercase" style={{ color: "#5085BE" }}>
+              <p className="text-[10px] font-medium tracking-[0.18em] uppercase text-primary">
                 Track your progress
               </p>
             </div>

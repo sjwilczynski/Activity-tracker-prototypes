@@ -145,7 +145,7 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
                       borderLeft: "3px solid var(--primary)",
                     }}
                   />
-                  <Bar dataKey="count" radius={[4, 4, 0, 0]}>
+                  <Bar dataKey="count" radius={[6, 6, 0, 0]}>
                     {activityFrequencyData.map((entry, index) => (
                       <Cell key={`bar-${index}`} fill={getActivityColor(entry.name.toLowerCase())} />
                     ))}
@@ -209,32 +209,32 @@ export function ChartsPage({ activities, dateRange, onDateRangeChange }: ChartsP
 
           {/* Summary Stats */}
           <div className="grid gap-4 md:grid-cols-3">
-            <Card className="border-l-[3px]" style={{ borderLeftColor: "#5085BE" }}>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "var(--chart-2)" }}>
               <CardHeader>
                 <CardTitle>Total Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold tabular-nums" style={{ color: "#5085BE" }}>{filteredActivities.length}</div>
+                <div className="text-3xl font-bold tabular-nums" style={{ color: "var(--chart-2)" }}>{filteredActivities.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">In selected date range</p>
               </CardContent>
             </Card>
 
-            <Card className="border-l-[3px]" style={{ borderLeftColor: "#1E7A4E" }}>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "var(--chart-3)" }}>
               <CardHeader>
                 <CardTitle>Unique Activities</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold tabular-nums" style={{ color: "#1E7A4E" }}>{activityFrequencyData.length}</div>
+                <div className="text-3xl font-bold tabular-nums" style={{ color: "var(--chart-3)" }}>{activityFrequencyData.length}</div>
                 <p className="text-xs text-muted-foreground mt-1">Different activity types</p>
               </CardContent>
             </Card>
 
-            <Card className="border-l-[3px]" style={{ borderLeftColor: "#D4764E" }}>
+            <Card className="border-l-[3px]" style={{ borderLeftColor: "var(--chart-1)" }}>
               <CardHeader>
                 <CardTitle>Most Popular</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold capitalize" style={{ color: "#D4764E" }}>
+                <div className="text-3xl font-bold capitalize" style={{ color: "var(--chart-1)" }}>
                   {activityFrequencyData[0]?.name || "None"}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
