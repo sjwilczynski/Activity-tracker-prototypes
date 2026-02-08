@@ -179,7 +179,7 @@ export function ActivityListPage({
             <Upload className="size-4 sm:mr-2" />
             <span className="hidden sm:inline">Upload</span>
           </Button>
-          <Button variant="destructive" onClick={() => setShowDeleteAllDialog(true)} className="flex-1 sm:flex-none">
+          <Button variant="destructive" onClick={() => setShowDeleteAllDialog(true)} className="flex-1 sm:flex-none btn-icon-shake">
             <Trash2 className="size-4 sm:mr-2" />
             <span className="hidden sm:inline">Delete All</span>
           </Button>
@@ -273,7 +273,7 @@ export function ActivityListPage({
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="size-8"
+                              className="size-8 hover:!bg-primary/10 hover:!text-primary hover:scale-110 active:scale-95 transition-all duration-150"
                               onClick={() => handleEditClick(activity)}
                             >
                               <Pencil className="size-3.5" />
@@ -282,10 +282,10 @@ export function ActivityListPage({
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="size-8"
+                              className="size-8 hover:!bg-destructive/10 dark:hover:!bg-red-500/15 hover:scale-110 active:scale-95 transition-all duration-150"
                               onClick={() => setDeletingActivityId(activity.id)}
                             >
-                              <Trash2 className="size-3.5 text-destructive" />
+                              <Trash2 className="size-3.5 text-destructive dark:text-red-400" />
                               <span className="sr-only">Delete</span>
                             </Button>
                           </div>
@@ -319,6 +319,7 @@ export function ActivityListPage({
                           <Button
                             variant="ghost"
                             size="icon"
+                            className="hover:!bg-primary/10 hover:!text-primary hover:scale-110 active:scale-95 transition-all duration-150"
                             onClick={() => handleEditClick(activity)}
                           >
                             <Pencil className="size-4" />
@@ -326,9 +327,10 @@ export function ActivityListPage({
                           <Button
                             variant="ghost"
                             size="icon"
+                            className="hover:!bg-destructive/10 dark:hover:!bg-red-500/15 hover:scale-110 active:scale-95 transition-all duration-150"
                             onClick={() => setDeletingActivityId(activity.id)}
                           >
-                            <Trash2 className="size-4 text-destructive" />
+                            <Trash2 className="size-4 text-destructive dark:text-red-400" />
                           </Button>
                         </div>
                       </div>

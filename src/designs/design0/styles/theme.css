@@ -188,11 +188,14 @@
 
 @layer utilities {
   .bloom-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .bloom-hover:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(80, 133, 190, 0.12);
+  }
+  .dark .bloom-hover:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   }
   .heading-gradient {
     width: fit-content;
@@ -200,5 +203,23 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+  }
+
+  @keyframes icon-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-2px) rotate(-4deg); }
+    40% { transform: translateX(2px) rotate(4deg); }
+    60% { transform: translateX(-1.5px) rotate(-2deg); }
+    80% { transform: translateX(1px) rotate(1deg); }
+  }
+  .btn-icon-shake:hover svg {
+    animation: icon-shake 0.4s ease-in-out;
+  }
+  .btn-icon-shake:hover {
+    background-color: #bf1636 !important;
   }
 }

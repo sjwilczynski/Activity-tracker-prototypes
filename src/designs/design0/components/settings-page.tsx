@@ -197,6 +197,7 @@ export function SettingsPage({
                               <Button
                                 variant="ghost"
                                 size="icon"
+                                className="hover:!bg-primary/10 hover:!text-primary hover:scale-110 active:scale-95 transition-all duration-150"
                                 onClick={() => setEditingCategory(category)}
                               >
                                 <Pencil className="size-4" />
@@ -205,9 +206,10 @@ export function SettingsPage({
                               <Button
                                 variant="ghost"
                                 size="icon"
+                                className="hover:!bg-destructive/10 dark:hover:!bg-red-500/15 hover:scale-110 active:scale-95 transition-all duration-150"
                                 onClick={() => setDeletingCategoryId(category.id)}
                               >
-                                <Trash2 className="size-4 text-destructive" />
+                                <Trash2 className="size-4 text-destructive dark:text-red-400" />
                                 <span className="sr-only">Delete</span>
                               </Button>
                             </div>
@@ -283,6 +285,7 @@ export function SettingsPage({
                               <Button
                                 variant="ghost"
                                 size="icon"
+                                className="hover:!bg-primary/10 hover:!text-primary hover:scale-110 active:scale-95 transition-all duration-150"
                                 onClick={() =>
                                   setEditingActivityName({ oldName: activityName, newName: activityName })
                                 }
